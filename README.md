@@ -31,7 +31,7 @@ One pick per day, pick wisely.
 
 | Day | Tool | Rationale/Experience | Rating | Minutes |
 |-----|------|----------------------|--------|---------|
-| [1](day01/)  | Excel | Seems easy enough, input to large to type into a calculator by hand. | | |
+| [1](day01/)  | Excel | Seems easy enough, input too large to type into a calculator by hand. | | |
 | [2](day02/)  | | | | |
 | [3](day03/)  | | | | |
 | [4](day04/)  | | | | |
