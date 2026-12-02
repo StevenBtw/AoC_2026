@@ -31,8 +31,8 @@ One pick per day, pick wisely.
 
 | Day | Tool | Rationale/Experience | Rating | Minutes |
 |-----|------|----------------------|--------|---------|
-| [1](day01/)  | Excel | Seems easy enough, input too large to type into a calculator by hand. | No challenge whatsoever | 1:09/1:56 |
-| [2](day02/)  | DuckDB | | | |
+| [1](day01/)  | Excel | Seems easy enough, input too large to type into a calculator by hand | No challenge whatsoever | 1/2 |
+| [2](day02/)  | DuckDB | Flashbacks to last year, was fully expecting the need for recursive CTE for part 2 | Using a new trick I learned last year, part 2 was just a tad challenging | 4/6 |
 | [3](day03/)  | | | | |
 | [4](day04/)  | | | | |
 | [5](day05/)  | | | | |
