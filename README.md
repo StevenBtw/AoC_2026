@@ -7,7 +7,7 @@ A different tool (software, language, or package) for each day.
 One pick per day, pick wisely.
 <!-- 12 picks, matching 2025's 12 days. TODO: if AoC 2026 has more days than picks, add picks or a rule for extra days -->
 
-| TI-84 Plus (no programs) | Excel (formulas) | SQL (DuckDB) | CUDA (C++) |
+| TI-84 Plus (no programs) | ~~Excel (formulas)~~ | ~~SQL (DuckDB)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
 | WebGPU (TypeScript) | Lean 4 | GPUI (Rust) | Ascent (Rust) |
 | Marimo (Python) | solvOR (Python) | Grafeo (ecosystem) | scikit-learn (Python) |
