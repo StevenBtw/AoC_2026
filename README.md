@@ -9,8 +9,8 @@ One pick per day, pick wisely.
 
 | TI-84 Plus (no programs) | ~~Excel (formulas)~~ | ~~SQL (DuckDB)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
-| WebGPU (TypeScript) | Lean 4 | GPUI (Rust) | Ascent (Rust) |
-| Marimo (Python) | solvOR (Python) | Grafeo (ecosystem) | scikit-learn (Python) |
+| **WebGPU (TypeScript)** | **Lean 4** | **GPUI (Rust)** | **Ascent (Rust)** |
+| **Marimo (Python)** | **solvOR (Python)** | **Grafeo (ecosystem)** | **scikit-learn (Python)** |
 
 ---
 
