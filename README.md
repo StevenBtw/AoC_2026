@@ -32,7 +32,7 @@ One pick per day, pick wisely.
 | Day | Tool | Rationale/Experience | Rating | Minutes |
 |-----|------|----------------------|--------|---------|
 | [1](day01/)  | Excel | Seems easy enough, input too large to type into a calculator by hand. | No challenge whatsoever | 1:09/1:56 |
-| [2](day02/)  | | | | |
+| [2](day02/)  | DuckDB | | | |
 | [3](day03/)  | | | | |
 | [4](day04/)  | | | | |
 | [5](day05/)  | | | | |
