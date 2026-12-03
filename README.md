@@ -9,7 +9,7 @@ One pick per day, pick wisely.
 
 | TI-84 Plus (no programs) | ~~Excel (formulas)~~ | ~~SQL (DuckDB)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
-| **WebGPU (TypeScript)** | **Lean 4** | **GPUI (Rust)** | **Ascent (Rust)** |
+| **WebGPU (TypeScript)** | **Lean 4** | **GPUI (Rust)** | **~~Ascent (Rust)~~** |
 | **Marimo (Python)** | **solvOR (Python)** | **Grafeo (ecosystem)** | **scikit-learn (Python)** |
 
 ---
@@ -33,7 +33,7 @@ One pick per day, pick wisely.
 |-----|------|----------------------|--------|---------|
 | [1](day01/)  | Excel | Seems easy enough, input too large to type into a calculator by hand | No challenge whatsoever | 1/2 |
 | [2](day02/)  | DuckDB | Flashbacks to last year, was fully expecting the need for recursive CTE for part 2 | Using a new trick I learned last year, part 2 was just a tad challenging | 4/6 |
-| [3](day03/)  | | | | |
+| [3](day03/)  | Ascent | | | |
 | [4](day04/)  | | | | |
 | [5](day05/)  | | | | |
 | [6](day06/)  | | | | |
