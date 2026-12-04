@@ -35,7 +35,7 @@ One pick per day, pick wisely.
 | [1](day01/)  | Excel | Seems easy enough, input too large to type into a calculator by hand. | 0/10 | 1/2 |
 | [2](day02/)  | DuckDB | Flashbacks to last year, was fully expecting the need for recursive CTE for part 2, which I learned about last year. | 3/10 | 4/6 |
 | [3](day03/)  | Ascent | Hoping later days will have more visually interesting puzzles/solutions, otherwise this pick was a waste, but this was easy with ascent. An quite intuitive for me at least.  | 3/10 | 16/24|
-| [4](day04/)  | Lean 4 | Lean 4 on day 4, who needs proof for that? Fun pick, and good documentation! Good timing also since lean proofs are not everyone only weeks after picking it for my bingocard. | 5/10 | 20/32 |
+| [4](day04/)  | Lean 4 | Lean 4 on day 4, who needs proof for that? Fun pick, and good documentation! Good timing also since lean proofs are now everyone only weeks after picking it for my bingocard. | 5/10 | 20/32 |
 | [5](day05/)  | | | | |
 | [6](day06/)  | | | | |
 | [7](day07/)  | | | | |
