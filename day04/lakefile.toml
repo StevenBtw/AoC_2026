@@ -1,0 +1,10 @@
+name = "day04"
+defaultTargets = ["p1", "p2"]
+
+[[lean_exe]]
+name = "p1"
+root = "p1"
+
+[[lean_exe]]
+name = "p2"
+root = "p2"
