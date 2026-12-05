@@ -54,6 +54,7 @@ EXTENSION_TO_LANGUAGE = {
     '.jl': 'Julia',
     '.cu': 'Cuda',
     '.lean': 'Lean 4',
+    '.8xp': 'TI Program',
     '.wgsl': 'WGSL',
     '.md': 'Markdown',
     '.json': 'JSON',

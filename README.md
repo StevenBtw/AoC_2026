@@ -36,7 +36,7 @@ One pick per day, pick wisely.
 | [2](day02/)  | DuckDB | Flashbacks to last year, was fully expecting the need for recursive CTE for part 2, which I learned about last year. | 3/10 | 4/6 |
 | [3](day03/)  | Ascent | Hoping later days will have more visually interesting puzzles/solutions, otherwise this pick was a waste, but this was easy with ascent. An quite intuitive for me at least.  | 3/10 | 16/24|
 | [4](day04/)  | Lean 4 | Lean 4 on day 4, who needs proof for that? Fun pick, and good documentation! Good timing also since lean proofs are now everyone only weeks after picking it for my bingocard. | 5/10 | 20/32 |
-| [5](day05/)  | TI-84 Plus | Wish me luck | | |
+| [5](day05/)  | TI-84 Plus | Managed to make part 1 work after a lot of trial and error. Part 2 is all about working around the memory limits of the TI-84. So far no success... | | <4h/ |
 | [6](day06/)  | | | | |
 | [7](day07/)  | | | | |
 | [8](day08/)  | | | | |
@@ -82,6 +82,21 @@ One pick per day, pick wisely.
 
 <details>
 <summary><strong>(contains spoilers!)</strong></summary>
+
+### Day 5: TI-84 Plus
+
+Part 1 runs on the calculator itself as `prgmAOC5`, and it took a lot of trial and error. Wrong answers along the way: 23194 and 19866, before 19872 was accepted.
+
+<p>
+<img src="day05/part1_attempts.jpg" alt="prgmAOC5 runs showing the wrong answers 23194 and 19866" height="280">
+<img src="day05/part1.jpg" alt="TI-84 Plus running prgmAOC5, part 1 answer 19872" height="280">
+</p>
+
+Part 2 caps the screen at four digits, so every reachable value lies between 0 and 9999. Keeping track of 10,000 visited values is the hard part: a TI-84 list holds at most 999 entries.
+
+`prgmAOC5P2` running, half an hour in and no errors so far:
+
+<img src="day05/part2_running.jpg" alt="TI-84 Plus still running prgmAOC5P2, busy indicator in the corner" height="280">
 
 </details>
 
