@@ -94,7 +94,7 @@ Part 1 runs on the calculator itself as `prgmAOC5`, and it took a lot of trial a
 
 Part 2 caps the screen at four digits, so every reachable value lies between 0 and 9999. Keeping track of 10,000 visited values is the hard part: a TI-84 list holds at most 999 entries.
 
-`prgmAOC5P2` running, half an hour in and no errors so far:
+`prgmAOC5P2` running, half an hour in, fingers crossed:
 
 <img src="day05/part2_running.jpg" alt="TI-84 Plus still running prgmAOC5P2, busy indicator in the corner" height="280">
 
