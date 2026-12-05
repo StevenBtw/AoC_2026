@@ -7,7 +7,7 @@ A different tool (software, language, or package) for each day.
 One pick per day, pick wisely.
 <!-- 12 picks, matching 2025's 12 days. TODO: if AoC 2026 has more days than picks, add picks or a rule for extra days -->
 
-| TI-84 Plus (no programs) | ~~Excel (formulas)~~ | ~~SQL (DuckDB)~~ | CUDA (C++) |
+| ~~TI-84 Plus~~ | ~~Excel (formulas)~~ | ~~SQL (DuckDB)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
 | **WebGPU (TypeScript)** | **~~Lean 4~~** | **GPUI (Rust)** | **~~Ascent (Rust)~~** |
 | **Marimo (Python)** | **solvOR (Python)** | **Grafeo (ecosystem)** | **scikit-learn (Python)** |
@@ -52,7 +52,7 @@ One pick per day, pick wisely.
 <details>
 <summary><strong>Why did I pick these tools?</strong></summary>
 
-- **TI-84 Plus (no programs):** actual hardware this time (unlike the Neural Compute Stick last year), no programming, just the calculator's own interface and built-in functions.
+- **TI-84 Plus:** actual hardware this time (unlike the Neural Compute Stick last year). The plan was no programming, just the calculator's own interface and built-in functions, but a puzzle that needs loops doesn't fit on the home screen, so it became TI-BASIC typed in on the calculator itself.
 
 - **CUDA (C++):** day 10 last year was the most fun of the run, want another excuse to write a real kernel.
 
