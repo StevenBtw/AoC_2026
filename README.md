@@ -98,6 +98,22 @@ Part 2 caps the screen at four digits, so every reachable value lies between 0 a
 
 <img src="day05/part2_running.jpg" alt="TI-84 Plus still running prgmAOC5P2, busy indicator in the corner" height="280">
 
+### Day 6: Grafeo
+
+The full instruction manual goes into [ide.grafeo.dev](https://ide.grafeo.dev) as one generated .gql file.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="day06/ide_load_dark.png">
+  <img src="day06/ide_load_light.png" alt="Grafeo IDE after importing load.gql: 1,681 Light nodes and 3,280 WIRE relationships in the graph view">
+</picture>
+
+The corners are the lights with the fewest wires; the center is the one light exactly 40 wires away from all four of them.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="day06/ide_query_dark.png">
+  <img src="day06/ide_query_light.png" alt="Grafeo IDE running the center query, result: center_light_id 770">
+</picture>
+
 </details>
 
 ## Quickstart

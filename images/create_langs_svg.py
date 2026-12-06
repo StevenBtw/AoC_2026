@@ -108,8 +108,10 @@ def analyze_repository(root_path: str) -> dict:
                     
                     # shortcut: only `NAME_SQL = """..."""` strings count as SQL and `ascent! {...}` blocks
                     # closed by a `}` at column 0 as Ascent, widen the regexes if either shows up in another form
+                    # GQL counts from ```gql blocks in markdown, the generated load.gql is puzzle input
                     embedded = {'Python': ('SQL', rb'\w+_SQL\s*=\s*"""(.*?)"""'),
-                                'Rust': ('Rust (Ascent)', rb'ascent!\s*\{(.*?)\n\}')}
+                                'Rust': ('Rust (Ascent)', rb'ascent!\s*\{(.*?)\n\}'),
+                                'Markdown': ('GQL', rb'```gql\r?\n(.*?)```')}
                     if language in embedded:
                         inner, pattern = embedded[language]
                         with open(file_path, 'rb') as f:
@@ -296,7 +298,7 @@ def main():
     # Prepare data for rendering
     data = {}
     for lang in sorted(analysis_result, reverse=True, key=lambda k: analysis_result[k]["size"]):
-        color = hex_to_rgb({'Rust (Ascent)': '#b7410e', 'Lean 4': '#386EE0'}.get(lang) or langs.get(lang, {}).get('color'))
+        color = hex_to_rgb({'Rust (Ascent)': '#b7410e', 'Lean 4': '#386EE0', 'GQL': '#6036aa'}.get(lang) or langs.get(lang, {}).get('color'))
         data[lang] = {
             'fac': float(analysis_result[lang]['percentage']) / 100.0,
             'color': color
