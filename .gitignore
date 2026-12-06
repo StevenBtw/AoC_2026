@@ -5,3 +5,4 @@ input.txt
 *.duckdb
 *.duckdb.wal
 target/
+load.gql

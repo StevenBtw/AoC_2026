@@ -10,7 +10,7 @@ One pick per day, pick wisely.
 | ~~TI-84 Plus~~ | ~~Excel (formulas)~~ | ~~SQL (DuckDB)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
 | **WebGPU (TypeScript)** | **~~Lean 4~~** | **GPUI (Rust)** | **~~Ascent (Rust)~~** |
-| **Marimo (Python)** | **solvOR (Python)** | **Grafeo (ecosystem)** | **scikit-learn (Python)** |
+| **Marimo (Python)** | **solvOR (Python)** | **~~Grafeo (ecosystem)~~** | **scikit-learn (Python)** |
 
 ---
 
@@ -37,7 +37,7 @@ One pick per day, pick wisely.
 | [3](day03/)  | Ascent | Hoping later days will have more visually interesting puzzles/solutions, otherwise this pick was a waste, but this was easy with ascent. An quite intuitive for me at least.  | 3/10 | 16/24|
 | [4](day04/)  | Lean 4 | Lean 4 on day 4, who needs proof for that? Fun pick, and good documentation! Good timing also since lean proofs are now everyone only weeks after picking it for my bingocard. | 5/10 | 20/32 |
 | [5](day05/)  | TI-84 Plus | Managed to make part 1 work after a lot of trial and error. Part 2 is all about working around the memory limits of the TI-84. So far no success... | | <4h/ |
-| [6](day06/)  | | | | |
+| [6](day06/)  | Grafeo ([ide.grafeo.dev](https://ide.grafeo.dev)) | Lights and wires are a graph (I mean, everything is a graph), so a graph database it is. A small Python script turns the input into a `.gql` file I can just import, the rest is shortest-path queries in the browser. | 4/10 | 14/26 |
 | [7](day07/)  | | | | |
 | [8](day08/)  | | | | |
 | [9](day09/)  | | | | |
