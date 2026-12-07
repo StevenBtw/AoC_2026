@@ -54,7 +54,8 @@ EXTENSION_TO_LANGUAGE = {
     '.jl': 'Julia',
     '.cu': 'Cuda',
     '.lean': 'Lean 4',
-    '.8xp': 'TI Program',
+    '.8xp': 'TI-BASIC',
+    '.ipynb': 'Jupyter Notebook',
     '.wgsl': 'WGSL',
     '.md': 'Markdown',
     '.json': 'JSON',
@@ -109,15 +110,24 @@ def analyze_repository(root_path: str) -> dict:
                     # shortcut: only `NAME_SQL = """..."""` strings count as SQL and `ascent! {...}` blocks
                     # closed by a `}` at column 0 as Ascent, widen the regexes if either shows up in another form
                     # GQL counts from ```gql blocks in markdown, the generated load.gql is puzzle input
-                    embedded = {'Python': ('SQL', rb'\w+_SQL\s*=\s*"""(.*?)"""'),
-                                'Rust': ('Rust (Ascent)', rb'ascent!\s*\{(.*?)\n\}'),
-                                'Markdown': ('GQL', rb'```gql\r?\n(.*?)```')}
-                    if language in embedded:
-                        inner, pattern = embedded[language]
+                    # TI-BASIC counts from markdown lines starting with `:`, as the calculator lists them
+                    embedded = {'Python': [('SQL', rb'\w+_SQL\s*=\s*"""(.*?)"""')],
+                                'Rust': [('Rust (Ascent)', rb'ascent!\s*\{(.*?)\n\}')],
+                                'Markdown': [('GQL', rb'```gql\r?\n(.*?)```'),
+                                             ('TI-BASIC', rb'^(:[^\r\n]*)')]}
+                    for inner, pattern in embedded.get(language, []):
                         with open(file_path, 'rb') as f:
-                            n = sum(len(m) for m in re.findall(pattern, f.read(), re.S))
+                            n = sum(len(m) for m in re.findall(pattern, f.read(), re.S | re.M))
                         language_bytes[inner] += n
                         size -= n
+
+                    # Notebooks count their code cells only, markdown cells, outputs and JSON wrapping are not code,
+                    # and within code drop blank lines, `#` comment lines and indentation
+                    if language == 'Jupyter Notebook':
+                        with open(file_path, encoding='utf-8') as f:
+                            lines = [l.strip() for c in json.load(f)['cells'] if c['cell_type'] == 'code'
+                                     for l in ''.join(c['source']).splitlines()]
+                        size = sum(len(l.encode()) + 1 for l in lines if l and not l.startswith('#'))
 
                     language_bytes[language] += size
                 except:
@@ -298,7 +308,7 @@ def main():
     # Prepare data for rendering
     data = {}
     for lang in sorted(analysis_result, reverse=True, key=lambda k: analysis_result[k]["size"]):
-        color = hex_to_rgb({'Rust (Ascent)': '#b7410e', 'Lean 4': '#386EE0', 'GQL': '#6036aa'}.get(lang) or langs.get(lang, {}).get('color'))
+        color = hex_to_rgb({'Rust (Ascent)': '#b7410e', 'Lean 4': '#386EE0', 'GQL': '#6036aa', 'TI-BASIC': langs['TI Program']['color']}.get(lang) or langs.get(lang, {}).get('color'))
         data[lang] = {
             'fac': float(analysis_result[lang]['percentage']) / 100.0,
             'color': color
