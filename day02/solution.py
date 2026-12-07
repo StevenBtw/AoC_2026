@@ -2,7 +2,7 @@
 
 Instruction, run for root of repo:
 
-    uv run day2/solution.py
+    uv run day02/solution.py
 
 Puzzle input goes in day2/input.txt (gitignored obviously).
 """

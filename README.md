@@ -7,10 +7,10 @@ A different tool (software, language, or package) for each day.
 One pick per day, pick wisely.
 <!-- 12 picks, matching 2025's 12 days. TODO: if AoC 2026 has more days than picks, add picks or a rule for extra days -->
 
-| ~~TI-84 Plus~~ | ~~Excel (formulas)~~ | ~~SQL (DuckDB)~~ | CUDA (C++) |
+| ~~[TI-84 Plus](day05/)~~ | ~~[Excel (formulas)](day01/)~~ | ~~[SQL (DuckDB)](day02/)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
-| **WebGPU (TypeScript)** | **~~Lean 4~~** | **GPUI (Rust)** | **~~Ascent (Rust)~~** |
-| **Marimo (Python)** | **solvOR (Python)** | **~~Grafeo (ecosystem)~~** | **~~scikit-learn (Python)~~** |
+| **WebGPU (TypeScript)** | **~~[Lean 4](day04/)~~** | **GPUI (Rust)** | **~~[Ascent (Rust)](day03/)~~** |
+| **Marimo (Python)** | **solvOR (Python)** | **~~[Grafeo (ecosystem)](day06/)~~** | **~~[scikit-learn (Python)](day07/)~~** |
 
 ---
 
@@ -34,8 +34,8 @@ One pick per day, pick wisely.
 |-----|------|----------------------|--------|---------|
 | [1](day01/)  | Excel | Seems easy enough, input too large to type into a calculator by hand. | 0/10 | 1/2 |
 | [2](day02/)  | DuckDB | Flashbacks to last year, was fully expecting the need for recursive CTE for part 2, which I learned about last year. | 3/10 | 4/6 |
-| [3](day03/)  | Ascent | Hoping later days will have more visually interesting puzzles/solutions, otherwise this pick was a waste, but this was easy with ascent. An quite intuitive for me at least.  | 3/10 | 16/24|
-| [4](day04/)  | Lean 4 | Lean 4 on day 4, who needs proof for that? Fun pick, and good documentation! Good timing also since lean proofs are now everyone only weeks after picking it for my bingocard. | 5/10 | 20/32 |
+| [3](day03/)  | Ascent | Hoping later days will have more visually interesting puzzles/solutions, otherwise this pick was a waste, but this was easy with ascent. And quite intuitive for me at least.  | 3/10 | 16/24|
+| [4](day04/)  | Lean 4 | Lean 4 on day 4, who needs proof for that? Fun pick, and good documentation! Good timing also since lean proofs are now everywhere only weeks after picking it for my bingocard. | 5/10 | 20/32 |
 | [5](day05/)  | TI-84 Plus | Managed to make part 1 work after a lot of trial and error. Part 2 is all about working around the memory limits of the TI-84. So far no success... | 11/10 | <4h/ |
 | [6](day06/)  | Grafeo ([ide.grafeo.dev](https://ide.grafeo.dev)) | Lights and wires are a graph (I mean, everything is a graph), so a graph database it is. A small Python script turns the input into a `.gql` file I can just import, the rest is shortest-path queries in the browser. | 4/10 | 14/26 |
 | [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was more simple then I though. Really like this one! | 6/10 | 36/88 |
@@ -83,7 +83,7 @@ One pick per day, pick wisely.
 <details>
 <summary><strong>(contains spoilers!)</strong></summary>
 
-### Day 5: TI-84 Plus
+### [Day 5: TI-84 Plus](day05/)
 
 Part 1 runs on the calculator itself as `prgmAOC5`, and it took a lot of trial and error. Wrong answers along the way: 23194 and 19866, before 19872 was accepted.
 
@@ -98,7 +98,7 @@ Part 2 caps the screen at four digits, so every reachable value lies between 0 a
 
 <img src="day05/part2_running.jpg" alt="TI-84 Plus still running prgmAOC5P2, busy indicator in the corner" height="280">
 
-### Day 6: Grafeo
+### [Day 6: Grafeo](day06/)
 
 The full instruction manual goes into [ide.grafeo.dev](https://ide.grafeo.dev) as one generated .gql file.
 
@@ -138,9 +138,28 @@ uv sync
 ```
 
 ### Run a solution
+
+All commands run from the repo root unless they `cd` first.
+
 ```bash
-# TODO: per-day commands, one entry per day as it lands, e.g.
-# uv run day01/solution.py
+# Day 1: Excel, open day01/day1.xlsx
+
+# Day 2: DuckDB, both parts
+uv run day02/solution.py
+
+# Day 3: Ascent, input goes in day03/src/input.txt (compiled in with include_str!)
+cd day03 && cargo run --release --bin p1 && cargo run --release --bin p2 && cd ..
+
+# Day 4: Lean 4, input read from stdin
+cd day04 && lake build && lake exe p1 < input.txt && lake exe p2 < input.txt && cd ..
+
+# Day 5: TI-84 Plus, prgmAOC5 runs on the calculator itself, no code in the repo, might add a md file later or something
+
+# Day 6: Grafeo, writes day06/load.gql, then import it at ide.grafeo.dev (see day06/README.md)
+uv run day06/loader.py
+
+# Day 7: scikit-learn, both parts in the notebook now
+uv run --with jupyter jupyter lab day07/part2.ipynb
 ```
 
 </details>
