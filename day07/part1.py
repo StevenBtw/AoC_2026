@@ -1,3 +1,12 @@
+"""Advent of Code 2026 - Day 7: Shovel (least squares over a dependency graph).
+
+Instruction, run from root of repo:
+
+    uv run day07/part1.py
+
+Puzzle input goes in day07/input.txt (gitignored).
+"""
+
 import re
 from pathlib import Path
 
@@ -5,14 +14,17 @@ import numpy as np
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LinearRegression
 
+# Input file
 INPUT_FILE = Path(__file__).with_name("input.txt")
 
+# Instruction line patterns, tried in order
 PATTERNS = [
     (re.compile(r"^([A-Z]+) is at ([+-]?\d+),([+-]?\d+)$"), "at"),
     (re.compile(r"^([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)$"), "from"),
     (re.compile(r"^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$"), "between"),
 ]
 
+# Parse instructions into equations
 def parse_input(text: str) -> dict[str, tuple[dict[str, float], list[float], list[str]]]:
     """Return {node: (feature_row, target_xy, dependencies)}."""
     equations = {}
@@ -38,6 +50,7 @@ def parse_input(text: str) -> dict[str, tuple[dict[str, float], list[float], lis
 
     return equations
 
+# Walk backward from the target to keep only its dependency subgraph
 def prune_to_target(equations: dict, target: str = "SHOVEL") -> tuple[list[dict], np.ndarray]:
     """Return (feature_rows, target_xy) for the target's dependency subgraph."""
     visited = set()
@@ -56,6 +69,7 @@ def prune_to_target(equations: dict, target: str = "SHOVEL") -> tuple[list[dict]
 
     return rows, np.array(targets, dtype=float)
 
+# Solve for the target's coordinates
 def solve(text: str, target: str = "SHOVEL") -> tuple[int, int]:
     equations = parse_input(text)
     rows, Y = prune_to_target(equations, target)
