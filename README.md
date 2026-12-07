@@ -36,9 +36,9 @@ One pick per day, pick wisely.
 | [2](day02/)  | DuckDB | Flashbacks to last year, was fully expecting the need for recursive CTE for part 2, which I learned about last year. | 3/10 | 4/6 |
 | [3](day03/)  | Ascent | Hoping later days will have more visually interesting puzzles/solutions, otherwise this pick was a waste, but this was easy with ascent. An quite intuitive for me at least.  | 3/10 | 16/24|
 | [4](day04/)  | Lean 4 | Lean 4 on day 4, who needs proof for that? Fun pick, and good documentation! Good timing also since lean proofs are now everyone only weeks after picking it for my bingocard. | 5/10 | 20/32 |
-| [5](day05/)  | TI-84 Plus | Managed to make part 1 work after a lot of trial and error. Part 2 is all about working around the memory limits of the TI-84. So far no success... | | <4h/ |
+| [5](day05/)  | TI-84 Plus | Managed to make part 1 work after a lot of trial and error. Part 2 is all about working around the memory limits of the TI-84. So far no success... | 11/10 | <4h/ |
 | [6](day06/)  | Grafeo ([ide.grafeo.dev](https://ide.grafeo.dev)) | Lights and wires are a graph (I mean, everything is a graph), so a graph database it is. A small Python script turns the input into a `.gql` file I can just import, the rest is shortest-path queries in the browser. | 4/10 | 14/26 |
-| [7](day07/)  | sklearn | | | |
+| [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was more simple then I though. Really like this one! | 6/10 | 36/88 |
 | [8](day08/)  | | | | |
 | [9](day09/)  | | | | |
 | [10](day10/) | | | | |
