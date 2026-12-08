@@ -1,4 +1,4 @@
-Current (wrong) solution in TI-basic
+Final solution in TI-basic
 
 :834→dim(L₁)
 :Fill(0,L₁)
@@ -9,7 +9,7 @@ Current (wrong) solution in TI-basic
 :While F
 :0→F
 :For(A,1,834)
-:If L₁(A) and L₁(A)≠222222222222:Then
+:If L₁(A) and L₁(A)-222222222222:Then
 :1→Q
 :For(B,0,11)
 :iPart(L₁(A)/Q)→X
