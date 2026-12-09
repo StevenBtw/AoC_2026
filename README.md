@@ -40,7 +40,7 @@ One pick per day, pick wisely.
 | [6](day06/)  | Grafeo ([ide.grafeo.dev](https://ide.grafeo.dev)) | Lights and wires are a graph (I mean, everything is a graph), so a graph database it is. A small Python script turns the input into a `.gql` file I can just import, the rest is shortest-path queries in the browser. | 4/10 | 14/26 |
 | [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was simpler than I thought. Really like this one! | 6/10 | 36/88 |
 | [8](day08/)  | Marimo | Had a lot of fun playing around with Marimo again, definitely overengineerd it for part 2. | 4/10 | 43/119 |
-| [9](day09/)  | solvOR | | | |
+| [9](day09/)  | solvOR | Discovered a flaw in solvOR's `solve_sat` so I had to release a fixed version first. In the end it solvor'ed all my optimization needs. | 7/10 | 68/88 |
 | [10](day10/) | | | | |
 | [11](day11/) | | | | |
 | [12](day12/) | | | | |

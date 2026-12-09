@@ -54,7 +54,7 @@ requires-dist = [
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
-    { name = "solvor", specifier = ">=1.0.0" },
+    { name = "solvor", editable = "H:/solvOR/solvOR" },
     { name = "wigglystuff", specifier = ">=0.6.3" },
 ]
 
@@ -949,18 +949,21 @@ wheels = [
 
 [[package]]
 name = "solvor"
-version = "1.0.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2b/65/9fd8db1f43b8ab89345755cc33c9657b55ea09f8b16cd959e43c537ad8f1/solvor-1.0.0.tar.gz", hash = "sha256:60f25f37fb9d6783e80c685419a889ca5d6e3bd725b4dce2f9d66ee5af83f1fe", size = 139683, upload-time = "2026-11-14T09:38:31.91Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/5e/09/9c365c37328b81b3d69e0ed641cc103f8b2ef92de9c98851c23cdf62532f/solvor-1.0.0-cp313-abi3-macosx_10_12_x86_64.whl", hash = "sha256:4d070bde33389414e4967210732127807962ee71fdbe269b4220189768b7c19e", size = 457054, upload-time = "2026-11-14T09:38:21.088Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/bf/96565e45255c4b440f99b2a87b2c46bf03620a0196170931acfc418bfb3f/solvor-1.0.0-cp313-abi3-macosx_11_0_arm64.whl", hash = "sha256:34e474ecdc4a601f91dfd4a2bbf48c1c76a77e431da28eddbb937b7641f421e4", size = 447909, upload-time = "2026-11-14T09:38:23.064Z" },
-    { url = "https://files.pythonhosted.org/packages/d6/da/ee0f633b406f28c896b7f9bddeaf63c667a50ea5dbc89d5bcbe9ecfaada2/solvor-1.0.0-cp313-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:599bc8789ee1b37f8d68f9669c4a13645a305d66d46690268232a58b918e569d", size = 475353, upload-time = "2026-11-14T09:38:24.592Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/b4/7835b20ccf5c1061f8f5eb3fa4ea9a5dfd6302bef63b92f3724f50ca61c5/solvor-1.0.0-cp313-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9a948acad2dddab83c3279878a4d2069f96da673ca27a32c50084dadbdabb3c1", size = 478622, upload-time = "2026-11-14T09:38:25.964Z" },
-    { url = "https://files.pythonhosted.org/packages/54/9a/ffc5f98fa0a5c4f2e548d2af476cf60645ce9afdc494a3a11ecbb849035f/solvor-1.0.0-cp313-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:d7a13d29d3324dbb9a951d154ae88ea8a774964155721539cd6749fc5900a807", size = 652680, upload-time = "2026-11-14T09:38:27.455Z" },
-    { url = "https://files.pythonhosted.org/packages/89/6f/58af48060fe14f198891a91feeb0cb52578635d1f16e7c923c1c90a38bac/solvor-1.0.0-cp313-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:759b3424d286b13070596b44639b4b08e47bee2794ba494a48f541129146ee82", size = 691526, upload-time = "2026-11-14T09:38:28.756Z" },
-    { url = "https://files.pythonhosted.org/packages/50/03/c7a6f94b36ea086663b02efed00693fdc2c16d0c3261f3a6a877be496007/solvor-1.0.0-cp313-abi3-win_amd64.whl", hash = "sha256:11fd5b18b83f1de4e1fd69e32c08928b48bd0cb79627b8d139c330e6d49730e6", size = 364001, upload-time = "2026-11-14T09:38:30.361Z" },
+source = { editable = "H:/solvOR/solvOR" }
+
+[package.metadata]
+requires-dist = [
+    { name = "maturin", marker = "extra == 'dev'", specifier = ">=1.16,<2.0" },
+    { name = "mkdocstrings", extras = ["python"], marker = "extra == 'docs'", specifier = ">=1.0.8" },
+    { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.7" },
+    { name = "prek", marker = "extra == 'dev'", specifier = ">=0.6.1" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.2" },
+    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=7.1" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17.6" },
+    { name = "ty", marker = "extra == 'dev'", specifier = ">=1.3" },
+    { name = "zensical", marker = "extra == 'docs'", specifier = ">=0.1.1" },
 ]
+provides-extras = ["dev", "docs"]
 
 [[package]]
 name = "stack-data"
