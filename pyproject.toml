@@ -10,6 +10,7 @@ dependencies = [
     "numpy>=2.5.5",
     "scikit-learn>=1.9.1",
     "solvor>=1.0.0",
+    "wigglystuff>=0.6.3",
 ]
 
 [tool.uv]
