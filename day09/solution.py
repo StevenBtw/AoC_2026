@@ -71,7 +71,6 @@ def find_loops(grid: list[list[str]]) -> list[set[tuple[int, int]]]:
                 loops.append(loop)
     return loops
 
-
 def part2(lines: list[str]):
     sides, clauses = model(lines)
     while True:
