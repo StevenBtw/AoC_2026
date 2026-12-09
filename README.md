@@ -10,7 +10,7 @@ One pick per day, pick wisely.
 | ~~[TI-84 Plus](day05/)~~ | ~~[Excel (formulas)](day01/)~~ | ~~[SQL (DuckDB)](day02/)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
 | **WebGPU (TypeScript)** | **~~[Lean 4](day04/)~~** | **GPUI (Rust)** | **~~[Ascent (Rust)](day03/)~~** |
-| **~~Marimo (Python)~~** | **~~solvOR (Python)~~** | **~~[Grafeo (ecosystem)](day06/)~~** | **~~[scikit-learn (Python)](day07/)~~** |
+| **~~[Marimo (Python)](day08/)~~** | **~~[solvOR (Python)](day09/)~~** | **~~[Grafeo (ecosystem)](day06/)~~** | **~~[scikit-learn (Python)](day07/)~~** |
 
 ---
 
@@ -38,7 +38,7 @@ One pick per day, pick wisely.
 | [4](day04/)  | Lean 4 | Lean 4 on day 4, who needs proof for that? Fun pick, and good documentation! Good timing also since lean proofs are now everywhere only weeks after picking it for my bingocard. | 5/10 | 20/32 |
 | [5](day05/)  | TI-84 Plus | Managed to make part 1 work after a lot of trial and error. Part 2 was all about working around the memory limits and rounding limitations of the TI-84. Pain... | 11/10 | >4h/>19h |
 | [6](day06/)  | Grafeo ([ide.grafeo.dev](https://ide.grafeo.dev)) | Lights and wires are a graph (I mean, everything is a graph), so a graph database it is. A small Python script turns the input into a `.gql` file I can just import, the rest is shortest-path queries in the browser. | 4/10 | 14/26 |
-| [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was more simple then I though. Really like this one! | 6/10 | 36/88 |
+| [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was simpler than I thought. Really like this one! | 6/10 | 36/88 |
 | [8](day08/)  | Marimo | | | |
 | [9](day09/)  | solvOR | | | |
 | [10](day10/) | | | | |
@@ -98,6 +98,12 @@ Part 2 caps the screen at four digits, so every reachable value lies between 0 a
 
 <img src="day05/part2_running.jpg" alt="TI-84 Plus still running prgmAOC5P2, busy indicator in the corner" height="280">
 
+Each of the 834 list entries packs 12 values as digits (0 not seen, 1 found, 2 done), which covers all 10,000 values in under 999 entries.
+
+In the end, the fix was one character and it cost me a Saturday of walking around with a notebook and a calculator (high school flashbacks). The skip check was `If L₁(A)≠222222222222`, and it became `If L₁(A) and L₁(A)-222222222222`. Comparisons on the TI-84 apparently round to 10 digits, so a 12-digit number one off from 222222222222 still counted as equal. Subtraction keeps the full precision, and any nonzero result counts as true.
+
+<img src="day05/part2.jpg" alt="TI-84 Plus after prgmAOC5P2: running totals settling at 3811539, then Done" height="280">
+
 ### [Day 6: Grafeo](day06/)
 
 The full instruction manual goes into [ide.grafeo.dev](https://ide.grafeo.dev) as one generated .gql file.
@@ -113,6 +119,12 @@ The corners are the lights with the fewest wires; the center is the one light ex
   <source media="(prefers-color-scheme: dark)" srcset="day06/ide_query_dark.png">
   <img src="day06/ide_query_light.png" alt="Grafeo IDE running the center query, result: center_light_id 770">
 </picture>
+
+### [Day 7: scikit-learn](day07/)
+
+Part 2 turns every instruction into a linear equation: `DictVectorizer` builds the matrix and least squares solves the whole system in one go. Plotted, the locations form two clusters, with the shovel in one and X in the other.
+
+<img src="day07/locations.png" alt="Scatter plot of the solved locations: two clusters, SHOVEL at (10976, 14391), X at (14912, 13324)">
 
 </details>
 
@@ -153,13 +165,19 @@ cd day03 && cargo run --release --bin p1 && cargo run --release --bin p2 && cd .
 # Day 4: Lean 4, input read from stdin
 cd day04 && lake build && lake exe p1 < input.txt && lake exe p2 < input.txt && cd ..
 
-# Day 5: TI-84 Plus, prgmAOC5 runs on the calculator itself, solutions are in the md files. Still troubleshooting part2. 
+# Day 5: TI-84 Plus, prgmAOC5 and prgmAOC5P2 run on the calculator itself, the TI-BASIC is in day05/part1.md and day05/part2.md
 
 # Day 6: Grafeo, writes day06/load.gql, then import it at ide.grafeo.dev (see day06/README.md)
 uv run day06/loader.py
 
 # Day 7: scikit-learn, both parts in the notebook now
 uv run --with jupyter jupyter lab day07/part2.ipynb
+
+# Day 8: Marimo, opens the notebook in the browser
+uv run marimo edit day08/solution.py
+
+# Day 9: solvOR, both parts
+uv run day09/solution.py
 ```
 
 </details>
