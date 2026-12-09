@@ -10,7 +10,7 @@ One pick per day, pick wisely.
 | ~~[TI-84 Plus](day05/)~~ | ~~[Excel (formulas)](day01/)~~ | ~~[SQL (DuckDB)](day02/)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
 | **WebGPU (TypeScript)** | **~~[Lean 4](day04/)~~** | **GPUI (Rust)** | **~~[Ascent (Rust)](day03/)~~** |
-| **~~Marimo (Python)~~** | **solvOR (Python)** | **~~[Grafeo (ecosystem)](day06/)~~** | **~~[scikit-learn (Python)](day07/)~~** |
+| **~~Marimo (Python)~~** | **~~solvOR (Python)~~** | **~~[Grafeo (ecosystem)](day06/)~~** | **~~[scikit-learn (Python)](day07/)~~** |
 
 ---
 
@@ -40,7 +40,7 @@ One pick per day, pick wisely.
 | [6](day06/)  | Grafeo ([ide.grafeo.dev](https://ide.grafeo.dev)) | Lights and wires are a graph (I mean, everything is a graph), so a graph database it is. A small Python script turns the input into a `.gql` file I can just import, the rest is shortest-path queries in the browser. | 4/10 | 14/26 |
 | [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was more simple then I though. Really like this one! | 6/10 | 36/88 |
 | [8](day08/)  | Marimo | | | |
-| [9](day09/)  | | | | |
+| [9](day09/)  | solvOR | | | |
 | [10](day10/) | | | | |
 | [11](day11/) | | | | |
 | [12](day12/) | | | | |
