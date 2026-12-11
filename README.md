@@ -41,7 +41,7 @@ One pick per day, pick wisely.
 | [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was simpler than I thought. Really like this one! | 6/10 | 36/88 |
 | [8](day08/)  | Marimo | Had a lot of fun playing around with Marimo again, definitely overengineerd it for part 2. | 4/10 | 43/119 |
 | [9](day09/)  | solvOR | Discovered a flaw in solvOR's `solve_sat` so I had to release a fixed version first. In the end it solvor'ed all my optimization needs. | 7/10 | 68/100 |
-| [10](day10/) | WebGPU | Made a little game my daughter can play to solve part 1 for me. AI is normally not allowed, but I make an exception for Alix Intelligence this year. | | 52/ |
+| [10](day10/) | WebGPU | Made a little game my daughter can play to solve part 1 for me. AI is normally not allowed, but I make an exception for Alix Intelligence this year. | 5/10 | 52/ |
 | [11](day11/) | GPUI | Learned the most from this pick so far, not sure if I will use GPUI in a real project yet, but had fun finding a visual way solve part 1. A few hours in part 2, it looks pretty but my number is still off, actually struggling a bit. | 8/10 | 136 |
 | [12](day12/) | CUDA | | | |
 
