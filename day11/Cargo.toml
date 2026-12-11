@@ -1,8 +1,10 @@
 [package]
-name = "day11"
+name = "wls11"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
 gpui = { version = "0.3.0", features = ["profiler"] }
 gpui_platform = "0.3.0"
+kosmeo = "0.3"
+unicode-segmentation = "1.14.0"

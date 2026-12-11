@@ -834,14 +834,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 
 [[package]]
-name = "day11"
-version = "0.1.0"
-dependencies = [
- "gpui",
- "gpui_platform",
-]
-
-[[package]]
 name = "deranged"
 version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2403,6 +2395,55 @@ name = "khronos_api"
 version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
+
+[[package]]
+name = "kosmeo"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7970084a8b7ad923b9e706ce9300da62bc0f3676abc45c2e068ec783d692986c"
+dependencies = [
+ "kosmeo-core",
+ "kosmeo-energy",
+ "kosmeo-layered",
+ "kosmeo-multilevel",
+]
+
+[[package]]
+name = "kosmeo-core"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8d0dfec95ef708c8fd0d301a950b32d6c6798ddcde85969a265335a7aea5cc54"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
+name = "kosmeo-energy"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2948f75d92454875b17639f889c00fe959962e798860f1f2071dba6db385deff"
+dependencies = [
+ "kosmeo-core",
+ "kosmeo-multilevel",
+]
+
+[[package]]
+name = "kosmeo-layered"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d947fa1847958f6f3e9929cac5dc2f5339d923856fd441339c771b51a5652641"
+dependencies = [
+ "kosmeo-core",
+]
+
+[[package]]
+name = "kosmeo-multilevel"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "54804ac613293f3c4503d645bbc36d72499c1e4ecc8415bdfa50f70a13b3ac4f"
+dependencies = [
+ "kosmeo-core",
+]
 
 [[package]]
 name = "kurbo"
@@ -5613,6 +5654,16 @@ name = "wit-bindgen"
 version = "0.57.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
+
+[[package]]
+name = "wls11"
+version = "0.1.0"
+dependencies = [
+ "gpui",
+ "gpui_platform",
+ "kosmeo",
+ "unicode-segmentation",
+]
 
 [[package]]
 name = "writeable"
