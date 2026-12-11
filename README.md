@@ -7,7 +7,7 @@ A different tool (software, language, or package) for each day.
 One pick per day, pick wisely.
 <!-- 12 picks, matching 2025's 12 days. TODO: if AoC 2026 has more days than picks, add picks or a rule for extra days -->
 
-| ~~[TI-84 Plus](day05/)~~ | ~~[Excel (formulas)](day01/)~~ | ~~[SQL (DuckDB)](day02/)~~ | CUDA (C++) |
+| ~~[TI-84 Plus](day05/)~~ | ~~[Excel (formulas)](day01/)~~ | ~~[SQL (DuckDB)](day02/)~~ | ~~[CUDA (C++)](day11/)~~|
 |-----------------------|------------|-----------------|---------------|
 | **~~[WebGPU (TypeScript)](day10/)~~** | **~~[Lean 4](day04/)~~** | **GPUI (Rust)** | **~~[Ascent (Rust)](day03/)~~** |
 | **~~[Marimo (Python)](day08/)~~** | **~~[solvOR (Python)](day09/)~~** | **~~[Grafeo (ecosystem)](day06/)~~** | **~~[scikit-learn (Python)](day07/)~~** |
@@ -41,8 +41,8 @@ One pick per day, pick wisely.
 | [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was simpler than I thought. Really like this one! | 6/10 | 36/88 |
 | [8](day08/)  | Marimo | Had a lot of fun playing around with Marimo again, definitely overengineerd it for part 2. | 4/10 | 43/119 |
 | [9](day09/)  | solvOR | Discovered a flaw in solvOR's `solve_sat` so I had to release a fixed version first. In the end it solvor'ed all my optimization needs. | 7/10 | 68/88 |
-| [10](day10/) | | WebGPU | | |
-| [11](day11/) | | | | |
+| [10](day10/) | WebGPU | | | |
+| [11](day11/) | CUDA | | | |
 | [12](day12/) | | | | |
 
 ---
