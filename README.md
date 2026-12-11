@@ -7,9 +7,9 @@ A different tool (software, language, or package) for each day.
 One pick per day, pick wisely.
 <!-- 12 picks, matching 2025's 12 days. TODO: if AoC 2026 has more days than picks, add picks or a rule for extra days -->
 
-| ~~[TI-84 Plus](day05/)~~ | ~~[Excel (formulas)](day01/)~~ | ~~[SQL (DuckDB)](day02/)~~ | ~~[CUDA (C++)](day11/)~~|
+| ~~[TI-84 Plus](day05/)~~ | ~~[Excel (formulas)](day01/)~~ | ~~[SQL (DuckDB)](day02/)~~ | ~~[CUDA (C++)](day12/)~~|
 |-----------------------|------------|-----------------|---------------|
-| **~~[WebGPU (TypeScript)](day10/)~~** | **~~[Lean 4](day04/)~~** | **GPUI (Rust)** | **~~[Ascent (Rust)](day03/)~~** |
+| **~~[WebGPU (TypeScript)](day10/)~~** | **~~[Lean 4](day04/)~~** | **~~[GPUI (Rust)](day11/)~~** | **~~[Ascent (Rust)](day03/)~~** |
 | **~~[Marimo (Python)](day08/)~~** | **~~[solvOR (Python)](day09/)~~** | **~~[Grafeo (ecosystem)](day06/)~~** | **~~[scikit-learn (Python)](day07/)~~** |
 
 ---
@@ -42,8 +42,8 @@ One pick per day, pick wisely.
 | [8](day08/)  | Marimo | Had a lot of fun playing around with Marimo again, definitely overengineerd it for part 2. | 4/10 | 43/119 |
 | [9](day09/)  | solvOR | Discovered a flaw in solvOR's `solve_sat` so I had to release a fixed version first. In the end it solvor'ed all my optimization needs. | 7/10 | 68/100 |
 | [10](day10/) | WebGPU | Made a little game my daughter can play to solve part 1 for me. AI is normally not allowed, but I make an exception for Alix Intelligence this year. | | 52/ |
-| [11](day11/) | CUDA | | | |
-| [12](day12/) | | | | |
+| [11](day11/) | GPUI | | | |
+| [12](day12/) | CUDA | | | |
 
 ---
 
@@ -157,7 +157,7 @@ Each day lives in its own `dayNN/` folder with the puzzle input in `input.txt` (
 - Python 3.15+
 - [uv](https://docs.astral.sh/uv/) for dependency management (covers the Python picks: solvOR, Marimo, SQL/DuckDB, scikit-learn)
 - Node.js 22.12+ and a browser with WebGPU (WebGPU day only)
-- CUDA 13.x (CUDA day only)
+- CUDA 13.x and MSVC (CUDA day only; my setup is an RTX 4090, so the build targets `-arch=sm_89`, change it for other GPUs)
 - Rust toolchain (GPUI and Ascent days)
 - [elan](https://github.com/leanprover/elan) for the Lean 4 toolchain (Lean day only)
 
@@ -200,6 +200,12 @@ uv run day09/solution.py
 
 # Day 10: WebGPU, opens a Vite dev server, then load day10/input.txt in the page (needs a WebGPU browser)
 cd day10 && npm install && npm test && npm run dev && cd ..
+
+# Day 11: GPUI, opens a window, reads day11/input.txt
+cd day11 && cargo run --release && cd ..
+
+# Day 12: CUDA, run from a VS x64 Native Tools prompt (or pass -ccbin with the folder of cl.exe)
+cd day12 && nvcc -std=c++20 -Xcompiler /Zc:preprocessor -arch=sm_89 -o solution solution.cu && ./solution && cd ..
 ```
 
 </details>
