@@ -126,6 +126,24 @@ Part 2 turns every instruction into a linear equation: `DictVectorizer` builds t
 
 <img src="day07/locations.png" alt="Scatter plot of the solved locations: two clusters, SHOVEL at (10976, 14391), X at (14912, 13324)">
 
+### [Day 8: Marimo](day08/)
+
+Part 2's start is far too many letters to grow the string to, so the position is walked backwards through all the steps instead. A `FormulaDAG` widget from wigglystuff shows the formulas and how each one feeds the next, with live values for my input.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="day08/formulas_dark.png">
+  <img src="day08/formulas_light.png" alt="Marimo notebook, part 2: a graph of formulas from P and the seed length L0, through step N and L_before, to P_after, with their values and the password at the bottom">
+</picture>
+
+### [Day 10: WebGPU](day10/)
+
+Part 1 became a small browser game, Icy Expanse: load your map, then drag each robot to a shelter. A robot only locks in when it takes a shortest route, and the move counter shows how close you are to the least possible total. Rendering is WebGPU, one instanced quad per tile. Try it yourself at [steven.games](https://steven.games).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="day10/part1_dark.png">
+  <img src="day10/part1_light.png" alt="Icy Expanse, map 3 of 5: twelve robot mazes in a row, 8 of 12 robots safe in their shelters with their routes in green">
+</picture>
+
 </details>
 
 ## Quickstart
