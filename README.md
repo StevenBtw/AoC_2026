@@ -9,7 +9,7 @@ One pick per day, pick wisely.
 
 | ~~[TI-84 Plus](day05/)~~ | ~~[Excel (formulas)](day01/)~~ | ~~[SQL (DuckDB)](day02/)~~ | CUDA (C++) |
 |-----------------------|------------|-----------------|---------------|
-| **WebGPU (TypeScript)** | **~~[Lean 4](day04/)~~** | **GPUI (Rust)** | **~~[Ascent (Rust)](day03/)~~** |
+| **~~[WebGPU (TypeScript)](day10/)~~** | **~~[Lean 4](day04/)~~** | **GPUI (Rust)** | **~~[Ascent (Rust)](day03/)~~** |
 | **~~[Marimo (Python)](day08/)~~** | **~~[solvOR (Python)](day09/)~~** | **~~[Grafeo (ecosystem)](day06/)~~** | **~~[scikit-learn (Python)](day07/)~~** |
 
 ---
@@ -41,7 +41,7 @@ One pick per day, pick wisely.
 | [7](day07/)  | sklearn | Part 1 was a breeze, part 2 got me confused, originally looking for visual clues, rereading the question a few times, but in the end it was simpler than I thought. Really like this one! | 6/10 | 36/88 |
 | [8](day08/)  | Marimo | Had a lot of fun playing around with Marimo again, definitely overengineerd it for part 2. | 4/10 | 43/119 |
 | [9](day09/)  | solvOR | Discovered a flaw in solvOR's `solve_sat` so I had to release a fixed version first. In the end it solvor'ed all my optimization needs. | 7/10 | 68/88 |
-| [10](day10/) | | | | |
+| [10](day10/) | | WebGPU | | |
 | [11](day11/) | | | | |
 | [12](day12/) | | | | |
 
