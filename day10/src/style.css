@@ -1,0 +1,85 @@
+/* Neutrals tinted toward blue; accent is indigo; success and warning stay separate from it.
+   Wall and tile keep 3:1 contrast so the maze reads in both themes. */
+:root[data-theme='dark'] {
+  --bg: #0f1118;
+  --wall: #0f1118;
+  --frost: #3b4560;
+  --tile: #5c6483;
+  --line: #2c3142;
+  --text: #e6e8f0;
+  --muted: #9ba2b5;
+  --accent: #7d8bff;
+  --success: #3fbf7f;
+  --on-success: #0f1118;
+  --warning: #f0913a;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f3f4f8;
+  --wall: #8a92aa;
+  --frost: #b4bbcf;
+  --tile: #ffffff;
+  --line: #d8dbe6;
+  --text: #1a1d27;
+  --muted: #555c70;
+  --accent: #4a57d8;
+  --success: #1a7a4b;
+  --on-success: #ffffff;
+  --warning: #c76510;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, 'Segoe UI', sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+h1 { margin: 0 8px 0 0; font-size: 18px; font-weight: 600; }
+nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.score { color: var(--muted); font-variant-numeric: tabular-nums; }
+.score b { color: var(--text); font-weight: 600; }
+.story { max-width: 70ch; margin: 0 0 16px; color: var(--muted); }
+.story summary { cursor: pointer; color: var(--text); }
+.story p { margin: 8px 0 0; }
+.banner {
+  margin: 0 0 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--success);
+  border-radius: 2px;
+  color: var(--text);
+  text-align: center;
+}
+.banner[hidden] { display: none; }
+.level { min-width: 9ch; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button.ready:not(:disabled) { background: var(--success); border-color: var(--success); color: var(--on-success); font-weight: 600; }
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { padding: 24px; display: flex; flex-direction: column; align-items: center; }
+canvas { display: block; border: 1px solid var(--line); border-radius: 2px; touch-action: none; }
+#status { min-height: 1.5em; margin: 16px 0 0; max-width: 70ch; text-align: center; }
+.muted { color: var(--muted); margin: 4px 0 0; max-width: 70ch; text-align: center; }
+canvas:not([style]) { display: none; }

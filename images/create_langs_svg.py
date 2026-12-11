@@ -102,6 +102,10 @@ def analyze_repository(root_path: str) -> dict:
                 try:
                     size = os.path.getsize(file_path)
                     language = EXTENSION_TO_LANGUAGE[ext]
+                    if language == 'Python':
+                        with open(file_path, 'rb') as f:
+                            if b'marimo.App(' in f.read():
+                                language = 'marimo'
                     
                     # Apply Excel overhead reduction (xlsx/xls have significant XML overhead)
                     if language == 'Excel':
@@ -111,8 +115,10 @@ def analyze_repository(root_path: str) -> dict:
                     # closed by a `}` at column 0 as Ascent, widen the regexes if either shows up in another form
                     # GQL counts from ```gql blocks in markdown, the generated load.gql is puzzle input
                     # TI-BASIC counts from markdown lines starting with `:`, as the calculator lists them
+                    # WGSL counts from /* wgsl */ `...` template strings in TypeScript
                     embedded = {'Python': [('SQL', rb'\w+_SQL\s*=\s*"""(.*?)"""')],
                                 'Rust': [('Rust (Ascent)', rb'ascent!\s*\{(.*?)\n\}')],
+                                'TypeScript': [('WGSL', rb'/\*\s*wgsl\s*\*/\s*`(.*?)`')],
                                 'Markdown': [('GQL', rb'```gql\r?\n(.*?)```'),
                                              ('TI-BASIC', rb'^(:[^\r\n]*)')]}
                     for inner, pattern in embedded.get(language, []):
@@ -121,12 +127,15 @@ def analyze_repository(root_path: str) -> dict:
                         language_bytes[inner] += n
                         size -= n
 
-                    # Notebooks count their code cells only, markdown cells, outputs and JSON wrapping are not code,
-                    # and within code drop blank lines, `#` comment lines and indentation
-                    if language == 'Jupyter Notebook':
+                    # Notebooks count their code cells only, markdown cells (`mo.md` strings in marimo), outputs and
+                    # JSON wrapping are not code, and within code drop blank lines, `#` comment lines and indentation
+                    if language in ('Jupyter Notebook', 'marimo'):
                         with open(file_path, encoding='utf-8') as f:
-                            lines = [l.strip() for c in json.load(f)['cells'] if c['cell_type'] == 'code'
-                                     for l in ''.join(c['source']).splitlines()]
+                            if language == 'marimo':
+                                code = re.sub(r'mo\.md\(\s*[rf]{0,2}""".*?"""', '', f.read(), flags=re.S)
+                            else:
+                                code = '\n'.join(''.join(c['source']) for c in json.load(f)['cells'] if c['cell_type'] == 'code')
+                        lines = [l.strip() for l in code.splitlines()]
                         size = sum(len(l.encode()) + 1 for l in lines if l and not l.startswith('#'))
 
                     language_bytes[language] += size
@@ -308,7 +317,7 @@ def main():
     # Prepare data for rendering
     data = {}
     for lang in sorted(analysis_result, reverse=True, key=lambda k: analysis_result[k]["size"]):
-        color = hex_to_rgb({'Rust (Ascent)': '#b7410e', 'Lean 4': '#386EE0', 'GQL': '#6036aa', 'TI-BASIC': langs['TI Program']['color']}.get(lang) or langs.get(lang, {}).get('color'))
+        color = hex_to_rgb({'Rust (Ascent)': '#b7410e', 'Lean 4': '#386EE0', 'GQL': '#6036aa', 'marimo': '#1c7361', 'TI-BASIC': langs['TI Program']['color']}.get(lang) or langs.get(lang, {}).get('color'))
         data[lang] = {
             'fac': float(analysis_result[lang]['percentage']) / 100.0,
             'color': color
