@@ -102,10 +102,12 @@ def analyze_repository(root_path: str) -> dict:
                 try:
                     size = os.path.getsize(file_path)
                     language = EXTENSION_TO_LANGUAGE[ext]
-                    if language == 'Python':
+                    # Framework files count as their own entry: marimo notebooks, Rust files that import GPUI
+                    marker = {'Python': (b'marimo.App(', 'marimo'), 'Rust': (b'use gpui', 'Rust (GPUI)')}.get(language)
+                    if marker:
                         with open(file_path, 'rb') as f:
-                            if b'marimo.App(' in f.read():
-                                language = 'marimo'
+                            if marker[0] in f.read():
+                                language = marker[1]
                     
                     # Apply Excel overhead reduction (xlsx/xls have significant XML overhead)
                     if language == 'Excel':
@@ -317,7 +319,7 @@ def main():
     # Prepare data for rendering
     data = {}
     for lang in sorted(analysis_result, reverse=True, key=lambda k: analysis_result[k]["size"]):
-        color = hex_to_rgb({'Rust (Ascent)': '#b7410e', 'Lean 4': '#386EE0', 'GQL': '#6036aa', 'marimo': '#1c7361', 'TI-BASIC': langs['TI Program']['color']}.get(lang) or langs.get(lang, {}).get('color'))
+        color = hex_to_rgb({'Rust (Ascent)': '#b7410e', 'Lean 4': '#386EE0', 'GQL': '#6036aa', 'marimo': '#1c7361', 'Rust (GPUI)': '#c2185b','TI-BASIC': langs['TI Program']['color']}.get(lang) or langs.get(lang, {}).get('color'))
         data[lang] = {
             'fac': float(analysis_result[lang]['percentage']) / 100.0,
             'color': color
