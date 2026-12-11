@@ -16,7 +16,7 @@ const next = $<HTMLButtonElement>('next');
 const reset = $<HTMLButtonElement>('reset');
 const themeButton = $<HTMLButtonElement>('theme');
 const movesLabel = $('moves');
-const banner = $('banner');
+const banner = $<HTMLDialogElement>('banner');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let maps: GameMap[] = [];
@@ -24,7 +24,7 @@ let level = 0;
 let robots: Robot[] = [];
 let drag: Drag | null = null;
 let active = 0;
-let moves = 0;
+let mapMoves: number[] = [];
 const cleared = new Set<number>();
 let cheating = false;
 let colors = readColors();
@@ -81,17 +81,20 @@ fileInput.onchange = async () => {
   }
   maps = parsed.maps;
   $<HTMLDetailsElement>('story').open = false;
-  setMoves(0);
+  mapMoves = maps.map(() => 0);
+  showMoves();
+  saved = [];
   cleared.clear();
-  banner.hidden = true;
+  banner.close();
   load(0);
   if (parsed.skipped) say(`${status.textContent} ${parsed.skipped} map(s) were skipped: a robot there cannot reach a shelter.`);
 };
 
-function load(i: number) {
+function load(i: number, fresh = false) {
   level = i;
   const m = map()!;
-  robots = m.robots.map((start) => ({ start, trail: [start], state: 'open', locked: false, returning: false }));
+  robots = (!fresh && saved[i]) || m.robots.map((start) => ({ start, trail: [start], state: 'open', locked: false, returning: false }));
+  saved[i] = robots;
   drag = null;
   active = 0;
   levelLabel.textContent = `Map ${i + 1} of ${maps.length}`;
@@ -105,11 +108,17 @@ function load(i: number) {
 
 prev.onclick = () => cheating || load(level - 1);
 next.onclick = () => cheating || load(level + 1);
-reset.onclick = () => cheating || load(level);
+reset.onclick = () => {
+  if (cheating) return;
+  mapMoves[level] = 0;
+  showMoves();
+  cleared.delete(level);
+  load(level, true);
+};
 
-function setMoves(n: number) {
-  moves = n;
-  movesLabel.textContent = String(n);
+function showMoves() {
+  const product = mapMoves.includes(0) ? '…' : String(mapMoves.reduce((p, n) => p * BigInt(n), 1n));
+  movesLabel.textContent = `${mapMoves.map((n) => n || '…').join(' × ')} = ${product}`;
 }
 
 function layout() {
@@ -137,7 +146,10 @@ function advance(cell: number) {
   const r = drag.robot;
   const before = r.trail.length;
   stepTrail(map()!, r.trail, cell, drag.blocked);
-  if (r.trail.length > before) setMoves(moves + 1);
+  if (r.trail.length > before) {
+    mapMoves[level]++;
+    showMoves();
+  }
   r.state = trailState(r.trail, drag.free, drag.dist);
   if (r.state === 'best') {
     r.locked = true;
@@ -157,9 +169,10 @@ function clearedMap() {
     if (!next.disabled && !cheating) next.focus();
     return;
   }
-  const least = maps.reduce((sum, m) => sum + m.complexity, 0);
-  banner.textContent = `Every map cleared in ${moves} moves. ${moves === least ? 'That is the least possible.' : `The least possible is ${least}.`}`;
-  banner.hidden = false;
+  const score = mapMoves.reduce((p, n) => p * BigInt(n), 1n);
+  const least = maps.reduce((p, m) => p * BigInt(m.complexity), 1n);
+  $('banner-text').textContent = `Moves on each map multiplied: ${mapMoves.join(' × ')} = ${score}. ${score === least ? 'That is the least possible.' : `The least possible is ${least}.`}`;
+  banner.showModal();
 }
 
 // Off the route: walk back. Still on a shortest route: stay put and carry on later.

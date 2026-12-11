@@ -54,14 +54,18 @@ nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .story summary { cursor: pointer; color: var(--text); }
 .story p { margin: 8px 0 0; }
 .banner {
-  margin: 0 0 16px;
-  padding: 8px 16px;
+  max-width: 50ch;
+  padding: 24px;
+  background: var(--bg);
   border: 1px solid var(--success);
   border-radius: 2px;
   color: var(--text);
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
-.banner[hidden] { display: none; }
+.banner h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.banner p { margin: 8px 0 16px; }
+.banner::backdrop { background: rgb(0 0 0 / 0.5); }
 .level { min-width: 9ch; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 button {
